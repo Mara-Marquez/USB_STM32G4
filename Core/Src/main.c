@@ -19,6 +19,8 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "usb_device.h"
+#include "usbd_cdc_if.h"
+#include "string.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -55,7 +57,10 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+extern uint8_t UserRxBufferFS[APP_RX_DATA_SIZE];
 
+extern uint8_t recvDone;
+extern uint32_t recvLen;
 /* USER CODE END 0 */
 
 /**
@@ -97,7 +102,20 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+if (recvDone == 1)
+{
+    recvDone = 0;
+    if (strncmp((char *)UserRxBufferFS, "ON", recvLen) == 0)
+    {
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 1);
+        CDC_Transmit_FS((uint8_t *)"LED Turned ON\n", 16);
+    }
+    else if (strncmp((char *)UserRxBufferFS, "OFF", recvLen) == 0)
+    {
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 0);
+        CDC_Transmit_FS((uint8_t *)"LED Turned OFF\n", 17);
+    }
+}
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
