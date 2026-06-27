@@ -107,12 +107,14 @@ if (recvDone == 1)
     recvDone = 0;
     if (strncmp((char *)UserRxBufferFS, "ON", recvLen) == 0)
     {
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 1);
+        HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin
+, 1);
         CDC_Transmit_FS((uint8_t *)"LED Turned ON\n", 16);
     }
     else if (strncmp((char *)UserRxBufferFS, "OFF", recvLen) == 0)
     {
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 0);
+        HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin
+, 0);
         CDC_Transmit_FS((uint8_t *)"LED Turned OFF\n", 17);
     }
 }
